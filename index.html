@@ -96,19 +96,25 @@ button:focus-visible{outline:3px solid #ffcf5c;outline-offset:2px}
 #tix .in{background:#fff3dc;color:#141b3c;padding:0 14px 9px;text-align:center;line-height:1.25;position:relative;
  -webkit-mask:radial-gradient(circle 9px at 0 calc(100% - 38px),#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% calc(100% - 38px),#0000 98%,#000) 100% 0/51% 100% no-repeat;
  mask:radial-gradient(circle 9px at 0 calc(100% - 38px),#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% calc(100% - 38px),#0000 98%,#000) 100% 0/51% 100% no-repeat}
-#tix b{display:block;font-size:21px;border-top:3px dashed #b3976c;margin:0 -2px 2px;padding-top:8px}
-.opt{display:flex;align-items:center;gap:11px;width:100%;padding-left:16px;min-height:44px;font-size:20px;text-align:left}
+#tix b{display:block;font-size:21px;border-top:3px dashed #b3976c;margin:0 -2px;padding-top:5px}
+.opt{display:flex;align-items:center;gap:11px;width:100%;padding-left:12px;min-height:44px;font-size:18px;text-align:left;white-space:nowrap}
 .opt i{flex:none;width:26px;height:26px;box-shadow:inset 0 0 0 3px #141b3c;display:grid;place-items:center}
 .opt[aria-pressed=true]{color:#972840}
 .opt[aria-pressed=true] i{box-shadow:inset 0 0 0 3px #972840}
 .opt[aria-pressed=true] i:after{content:"";width:18px;height:18px;background:#e63c4c;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 98%,50% 75%,20% 98%,30% 60%,0 38%,38% 36%);animation:stamp .22s steps(4)}
 @keyframes stamp{from{transform:scale(2.4);opacity:0}}
-#tix p{font-size:18px;margin-top:3px}
-#tix p.stub{border-top:3px dashed #b3976c;margin:7px -2px 0;padding-top:6px;color:#6a5638}
-#shut{position:absolute;right:0;top:42px;width:44px;height:44px;font-size:20px;color:#6a5638}
+#tix p{font-size:18px;margin-top:0}
+#fine.no{color:#972840}
+/* nope never checks. it shakes, flashes a red x, and hangs crooked after that */
+#nope.bad i{transform:rotate(13deg);transform-origin:0 0}
+#nope.buzz{animation:buzz .4s steps(8)}
+#nope.buzz i{box-shadow:inset 0 0 0 3px #e63c4c;background:linear-gradient(45deg,transparent 43%,#e63c4c 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#e63c4c 43% 57%,transparent 57%)}
+@keyframes buzz{0%,100%{transform:none}15%,45%,75%{transform:translateX(-6px)}30%,60%,90%{transform:translateX(6px)}}
+#tix p.stub{border-top:3px dashed #b3976c;margin:5px -2px 0;padding-top:4px;color:#6a5638}
+#shut{position:absolute;right:0;top:38px;width:44px;height:44px;font-size:20px;color:#6a5638}
 #again{position:absolute;right:8px;min-height:44px;padding:0 6px;font-size:18px;color:#c9d2f2;text-decoration:underline;text-underline-offset:4px;transition:opacity .8s}
 @media (prefers-reduced-motion:reduce){
- #tix,#tix.peek,#tix.open{transition:none}#up,#tix.peek .in{animation:none!important}
+ #tix,#tix.peek,#tix.open{transition:none}#up,#tix.peek .in,#nope.buzz{animation:none!important}
  #coin span,#hint span,#hint2 span,#cap.ok:after,#count.pop span{animation:none!important}
  #cap.ok:after{opacity:1}
 }
@@ -154,7 +160,9 @@ button:focus-visible{outline:3px solid #ffcf5c;outline-offset:2px}
    <b>good for one</b>
    <button class="opt" aria-pressed="false"><i></i>rematch</button>
    <button class="opt" aria-pressed="false"><i></i>different game</button>
-   <p>your pick. no expiration</p>
+   <button class="opt" aria-pressed="false"><i></i>no games, just a date</button>
+   <button class="opt" id="nope"><i></i>nope</button>
+   <p id="fine" aria-live="polite">your pick. no expiration</p>
    <p class="stub">show this to player 1</p>
    <button id="shut" aria-label="put the ticket away">x</button>
   </div></div>
@@ -419,13 +427,16 @@ function person(o){
   head(g,13+(o.tilt||0),8+(o.tilt?1:0),o);
   return B?g:dye(g,fit);
 }
+/* chris has a curtain wolf cut: lifted middle part, two sides that flow to the temples, ears out, jaw length nape */
+const WOLF=['....h.hhh.hh.h.....','..h.hhHHhhHHhhh.h..','..hhHHhhhhhhhHHhh..','.hhHhhhh..hhhhhHhh.','hhHhhKh....hKhhhHh.','.hHhKh......hhKhHhh','hhhhKh.......hKhhh.','.hKhh.........hhKh.','.hh.............hhh','.tT.............Tt.','.tT.............Tt.','..T.............T..','...h...........h...','..hKh.........hKh..','.h.hh.........hh.h.'],
+ WOLFB=['....h.hhh.hh.h.....','..h.hhhhHhhhhhh.h..','..hhhHhhHhhhHhhhh..','.hhhHhhhHhhhhHhhhh.','hhhHhhhKhhKhhhHhhh.','.hhHhhhKhhKhhhHhhhh','hhhHhhhhhhhhhhhHhh.','.hhhhHhhhhHhhhhHhhh','..hhHhhhhhHhhKhhh..','.tThHhhhKhhhhKhhTt.','.tThhhhhKhhhhhhhTt.','..ThhKhhhhhHhhhhT..','...hhKhhhhhHhhhh...','...hhhhhHhhhhhhh...','..hhhHhhHhhhhHhhh..','..h.hh.hhh.hh.hh...'];
 /* the head is shared by every small pose, so they always look the same */
 function head(g,cx,cy,o){
   const B=o.who==='b',X=cx,Y=cy,e=o.eye||[0,0];
   if(o.back){
     if(B){g.E(X,Y,7.8,7.8,'h');g.P([[X-8,Y],[X+8,Y],[X+7.6,Y+13],[X+5,Y+16],[X-5,Y+16],[X-7.6,Y+13]],'h');
       for(const d of[-5,-2,1,4])g.L(X+d,Y-3,X+d*1.1,Y+13-Math.abs(d)*.4,'H');g.S(X-3,Y-1,['.ccccc.','cwccccC','.CCCCC.'])}
-    else{g.E(X,Y,6.6,7,'h');g.R(X-6,Y+1,1,3,'t');g.R(X+6,Y+1,1,3,'t');g.R(X-3,Y+6,7,3,'T');g.R(X-4,Y+8,9,2,'G');g.L(X-3,Y-5,X+2,Y-6,'H');g.L(X-4,Y-2,X-3,Y+2,'H');g.L(X+3,Y-3,X+4,Y+1,'H')}
+    else{g.R(X-3,Y+6,7,3,'T');g.R(X-4,Y+8,9,2,'G');g.S(X-9,Y-8,WOLFB)}
     return}
   if(B){
     g.E(X,Y,7.8,7.8,'h');g.E(X,Y+1,6.2,6,'s');
@@ -433,9 +444,7 @@ function head(g,cx,cy,o){
     g.L(X-5,Y-4,X-1,Y-6,'H');g.L(X-6,Y+3,X-6.6,Y+11,'h',2.6);g.L(X+6,Y+3,X+6.6,Y+11,'h',2.6);g.L(X-7,Y+2,X-7,Y+10,'H');g.L(X+7,Y+2,X+7,Y+10,'H');
     g.S(X+3,Y-6,['.ccc.','cwccC','.CCC.']);
   }else{
-    g.R(X-7,Y+1,1,3,'T');g.R(X+7,Y+1,1,3,'T');g.E(X,Y+1,6.3,6.2,'t');
-    g.P([[X-7,Y+1],[X-7,Y-4],[X-4,Y-7.4],[X+2,Y-8.4],[X+6,Y-6.4],[X+7.4,Y-3],[X+7.2,Y+1],[X+5.8,Y-1.6],[X+3,Y-3],[X-2,Y-2.6],[X-5,Y-3],[X-5.8,Y-1]],'h');
-    g.L(X-4,Y-5,X+1,Y-7,'H');g.L(X+2,Y-5,X+5,Y-5,'H');
+    g.E(X,Y+1,6.3,6.2,'t');g.S(X-9,Y-8,WOLF);
   }
   const fr=B?'K':'k',rd=!B&&(o.rd||LOOK.on);
   if(o.joy){for(const s of[-4,4]){g.S(X+s-2,Y-1,B?['.KKK.','KsssK','KsssK','KsssK','.KKK.']:rd?['.kkk.','ktttk','ktttk','ktttk','.kkk.']:['kkkkk','ktttk','ktttk','kkkkk']);g.set(X+s,Y+(B?0:0),'k');g.set(X+s-1,Y+1,'k');g.set(X+s+1,Y+1,'k')}g.R(X-1,Y,3,1,fr)}
@@ -496,12 +505,24 @@ function bust(o){
     g.P([[9,25],[23,25],[30.4,28],[32.4,36],[-.4,36],[1.6,28]],'J');
     g.swap('J','Y',(x,y)=>y>29&&(x<5||x>27)||y>34);
     g.R(12,21,9,6,'T');
-    g.R(5,14,2,5,'T');g.R(26,14,2,5,'T');g.R(5,15,1,3,'t');g.R(27,15,1,3,'t');
     g.E(X,14,9.6,9.2,'t');g.P([[7,15],[25.4,15],[23,22],[20,24.4],[12,24.4],[9,22]],'t');g.swap('t','T',(x,y)=>y>22&&Math.abs(x-X)<7&&y<25);
-    g.P([[5.6,14],[5,8],[8,3],[14,.4],[21,.6],[26,4],[27.4,9],[26.6,14],[25,10.6],[22,7.4],[17,8],[12,6.8],[8.4,8.6],[7,11]],'h');
-    g.P([[11,2],[13,-1],[17,2]],'h');g.P([[16,2],[20,-1],[23,3]],'h');g.P([[22,3],[26.6,1.6],[26,6]],'h');g.L(9,5,14,2.4,'H',1.4);g.L(17,2,22,3.4,'H',1.4);g.L(13,5,18,5,'H');
     g.P([[10,24.6],[16.4,29.6],[12,32],[7,27]],'G');g.P([[23,24.6],[16.4,29.6],[21,32],[26,27]],'G');g.L(7,27,12,32,'Y');g.L(26,27,21,32,'Y');g.L(10,25,16,30,'Y');g.L(22.4,25,16.4,30,'Y');
     g.R(16,30,1,6,'Y');g.set(16,32,'c');g.set(16,35,'c');
+    /* two curtains from the middle part. the ends are choppy and the two sides never quite match */
+    for(const m of[0,1]){const f=x=>m?32-x:x,P=(a,c)=>g.P(a.map(q=>[f(q[0]),q[1]]),c);
+      P([[8,19.4],[6,20],[4.6,21.4],[2.6,23.6],[5.4,23],[5,25],[7.4,23.6],[8.8,24.4],[9.8,21.6]],'h');
+      g.set(f(6),21,'H');g.set(f(5),22,'K');g.set(f(7),22,'K');g.set(f(7),23,'H');
+      for(const[x,y,h,c]of[[4,15,4,'T'],[5,14,7,'T'],[6,14,6,'T'],[5,16,3,'t']])g.R(f(x),y,1,h,c);
+      P([[16.6,1.4],[12,1.2],[8,2],[4.8,4],[2.8,7],[2.4,10],[3.4,13],[5.2,15.4],[7.2,15.6],[6.8,12.8],[7.2,10.6],[9,8.4],[11.8,6.8],[14.4,5.6],[16.6,5]],'h');
+      /* rough outline */
+      for(const t of m?[[[14,2.4],[12.4,-.6],[10.6,2.4]],[[9.6,3],[7.6,.4],[7,4]],[[5.4,4],[2.4,5],[3.4,8]],[[3,8],[.4,11.4],[3.4,11.4]],[[3.4,12],[1.6,15.4],[5,14.8]]]
+        :[[[15.6,2.4],[14.4,-.6],[12.4,2.4]],[[11.6,2.4],[9.4,-.4],[8.4,3.4]],[[6.6,3.4],[3.6,2.6],[4,6.4]],[[3.4,6.4],[.6,8.6],[3,10]],[[3,10.4],[.8,14],[4.4,13.4]]])P(t,'h');
+      /* fringe tips */
+      for(const t of m?[[[10.4,7],[9.8,10.4],[8,9]],[[14,5],[12.8,8.4],[11.4,6.6]]]:[[[9.4,8],[8.6,11],[7,10]],[[13,6],[11.6,9.4],[10,7.6]]])P(t,'h');
+      /* wavy strands that follow the curtain, with black left between them */
+      for(let k=0;k<3;k++){const d=[.3,2.1,3.9][k],c=k===1?'K':'H';for(let u=.05;u<.97;u+=.015){
+        if((u*(2.1+k*.3)+k*.45+m*.27)%1>.72)continue;const v=1-u,w=Math.sin(u*10+k*2.1+m)*.45,x=v*v*15+2*v*u*(5+d)+u*u*(3.2+d*.95)+w,y=v*v*(2.2+d*.75)+2*v*u*(.6+d*1.15)+u*u*(13.6-d*.4)+w*.5;
+        if(g.at(Math.round(f(x)),Math.round(y))==='h')g.set(f(x),y,c)}}}
     for(const s of[-5,5]){g.R(X+s-4,11,9,8,'k');g.R(X+s-3,12,7,6,'t');eyes(X+s,14.0)}
     g.R(X-1,13,3,1,'k');g.R(X,18,1,2,'T');
     g.L(8,9.6,13,9.2,'h');g.L(19,9.2,24,9.6,'h');
@@ -1447,6 +1468,7 @@ function blip(k,i=0){
   if(k==='slurp'){n(260,0,.32,.035,'sawtooth',820);n(300,.3,.2,.03,'sawtooth',1100)}
   if(k==='print')for(let j=0;j<9;j++)n(j%2?620:540,j*.075,.045,.035);
   if(k==='punch'){n(170,0,.08,.14,'square',70);n(hz(84),.07,.1,.06);n(hz(88),.14,.22,.06)}
+  if(k==='buzz'){n(150,0,.11,.07);n(112,.13,.24,.07)}
   if(k==='boom'){n(90,0,.5,.2,'sawtooth',36);for(let j=0;j<5;j++)n(hz(84+j*3),.12+j*.06,.2,.05)}
   if(k==='star'){n(hz([79,81,84,86,91][i]),0,.9,.16,'sine');n(hz([79,81,84,86,91][i]+12),0,.4,.05,'sine')}
 }
@@ -1510,7 +1532,11 @@ function setTix(k){TIX.at=k;TIX.d=null;tixEl.className=k;tixEl.style.transition=
 function popTicket(){if(S.scene==='finale'&&!TIX.at){setTix('peek');blip('print')}}
 function openTicket(){if(TIX.at==='peek'){setTix('open');blip('print')}}
 function shutTicket(){setTix('')}
-function pickTicket(i){document.querySelectorAll('.opt').forEach((b,n)=>b.setAttribute('aria-pressed',n===i))}
+const OPTS=[...document.querySelectorAll('.opt[aria-pressed]')],nope=$('nope'),fine=$('fine'),FINE=fine.textContent;
+const NOPE=['nope is out of order','busy? this never expires'];let nopes=0,buzzT=0;
+function pickTicket(i){OPTS.forEach((b,n)=>b.setAttribute('aria-pressed',n===i));nopes=0;fine.textContent=FINE;fine.className=nope.className='';nope.classList.add('opt')}
+/* the broken button. the first tap blames the machine, the second one lets her off the hook */
+function tapNope(){fine.textContent=NOPE[Math.min(nopes++,1)];fine.className='no';nope.classList.remove('buzz');void nope.offsetWidth;nope.classList.add('bad','buzz');clearTimeout(buzzT);buzzT=setTimeout(()=>nope.classList.remove('buzz'),420);blip('buzz')}
 $('s-finale').addEventListener('pointerdown',e=>{TIX.slid=false;if(TIX.at&&!TIX.d&&!e.target.closest('#again'))TIX.d={id:e.pointerId,x:e.clientX,y:e.clientY,on:!!e.target.closest('#tix'),base:TIX.at==='open'?OPENY:peekY()}});
 addEventListener('pointermove',e=>{const d=TIX.d;if(!d||d.id!==e.pointerId)return;const m=e.clientY-d.y;
   if(!d.go){if(Math.abs(m)<9||Math.abs(e.clientX-d.x)>Math.abs(m)*1.4)return;d.go=TIX.slid=true;tixEl.style.transition='none'}
@@ -1519,7 +1545,8 @@ for(const k of['pointerup','pointercancel'])addEventListener(k,e=>{const d=TIX.d
   if(!d.go){if(k==='pointerup'&&was==='peek'&&d.on)openTicket();return}
   if(was==='peek'&&m<-26&&k==='pointerup')openTicket();else if(was==='open'&&m>45){setTix('peek');blip('back')}else setTix(was)});
 $('tab').addEventListener('click',e=>{if(e.detail===0)openTicket()});
-document.querySelectorAll('.opt').forEach((b,i)=>b.addEventListener('click',()=>{if(TIX.at!=='open'||TIX.slid)return;pickTicket(i);blip('punch')}));
+OPTS.forEach((b,i)=>b.addEventListener('click',()=>{if(TIX.at!=='open'||TIX.slid)return;pickTicket(i);blip('punch')}));
+nope.addEventListener('click',()=>{if(TIX.at==='open'&&!TIX.slid)tapNope()});
 $('shut').addEventListener('click',()=>{if(TIX.at==='open'){setTix('peek');blip('back')}});
 
 /* dogs: a tap gets a word, a drag gets a ride */
