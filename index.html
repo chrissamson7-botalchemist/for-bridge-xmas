@@ -432,6 +432,8 @@ function person(o){
     else{g.R(12,16,3,2,'t');g.S(9,16,['GGY.YGG','.GGYGG.','...c...','...Y...','...c...'])}
   }
   if(armsUp){arm(8,L,-1);arm(18,R,1)}
+  /* her black shoulder bag, for when she is heading home. a lighter edge keeps it off the navy */
+  if(o.bag){g.L(9.4,16.6,6.6,24,'0',1.6);g.L(8,17,3,24,'0',1.2);g.S(0,23,['..%%%%%%..','.%000000%.','%00000000%','%000yy000%','%000yy000%','%00000000!','%00000000!','.!!!!!!!!.']);g.E(6,22.4,1.6,1.5,'s')}
   head(g,13+(o.tilt||0),8+(o.tilt?1:0),o);
   return B?g:dye(g,fit);
 }
@@ -770,7 +772,7 @@ function drawParol(cx,cy,t,lit,o={}){
 
 /* ornament icons */
 const ICON={
- car:['...rrrrr...','..riiriir..','..riiriir..','rrrrrrrrrrr','RrrrrrrrrrG'.replace('G','g'),'RRrrrrrrrRR','.kVk...kVk.','..k.....k..'],
+ car:['...66666...','..6ii6ii6..','..6ii6ii6..','66666666666','rnnnnnnnnng','4nnnnnnnnn4','.kVk...kVk.','..k.....k..'],
  pin:['...ww...','..wwww..','..wwww..','...rr...','...ww...','..rrrr..','..wwww..','.wwwwwW.','.wwwwwW.','.wwwwwW.','..wwwW..'],
  cab:['.uuuuuuu.','.uXXXXXu.','.uMMMMMu.','.uMxMXMu.','.uMMgMMu.','.uuuuuuu.','uuxuruguu','uuuuuuuuu','.uUUUUUu.','.uUgUgUu.','.uUUUUUu.'],
  roll:['...ZZZZ...','.ZZwwwwZZ.','.ZwwwwwwZ.','ZwwoollwwZ','ZwoooPPlwZ','ZwooPPPlwZ','ZwwoPPlwwZ','.ZwwwwwwZ.','.ZZwwwwZZ.','...ZZZZ...'],
@@ -1202,7 +1204,7 @@ const auto=(c,win)=>spr('auto'+c,()=>{const g=new Grid(28,13);
   g.R(0,6,2,3,'r');g.R(26,6,2,2,'g');g.R(2,10,24,1,'k');g.E(6.5,10.4,2.6,2.6,'k');g.E(21,10.4,2.6,2.6,'k');g.set(6,10,'v');g.set(7,10,'v');g.set(21,10,'v');g.set(20,10,'v');return g});
 const kart=(o)=>spr('kart'+JSON.stringify(o)+lookKey(),()=>{const fit=fitNow();const g=new Grid(26,28);
   g.P([[5,15],[21,15],[22,24],[4,24]],'J');head(g,13,8,{who:'c',...o});if(fit&&fit.h)g.R(10,15,7,1,'G').R(13,16,1,1,'c');else{g.R(9,15,3,2,'G');g.R(14,15,3,2,'G')}dye(g,fit);
-  g.P([[2,19],[24,19],[25.4,22],[25.4,25],[.6,25],[.6,21]],'L');g.R(1,20,24,1,'l');g.R(20,15,1,4,'i');g.L(18,18,19,16,'k');g.E(17,18,1.4,1.2,'t');g.R(0,20,2,3,'r');g.R(24,20,2,2,'g');g.R(2,24,22,1,'z');
+  g.P([[2,19],[24,19],[25.4,22],[25.4,25],[.6,25],[.6,21]],'4');g.R(1,20,24,1,'6');g.R(20,15,1,4,'i');g.L(18,18,19,16,'k');g.E(17,18,1.4,1.2,'t');g.R(0,20,2,3,'r');g.R(24,20,2,2,'g');g.R(2,24,22,1,'5');
   g.E(6.4,25,2.7,2.7,'k');g.E(19.6,25,2.7,2.7,'k');g.R(6,24,2,2,'v');g.R(19,24,2,2,'v');return g});
 
 /* things on the shop shelves */
@@ -1235,7 +1237,7 @@ const DRAW={
   const v=M.v;stars(v,walk-40,.7);
   light(58,walk-10,22,RGB.g,.42);
   const near=seg(t,3.2,3.5);
-  draw(who({who:'b',step:0,R:near?[12,-11+(Math.floor(v*6)%2&&!RM&&t<9?2:0)]:[8,9],L:[-8,9],eye:near?[-1,0]:[v%2<1?-1:0,0],mouth:near?'joy':'smile',lid:!near&&v%2.6<.13&&!RM?1:0}),45,walk+4-36);
+  draw(who({who:'b',step:0,bag:1,R:near?[12,-11+(Math.floor(v*6)%2&&!RM&&t<9?2:0)]:[8,9],L:[-8,9],eye:near?[-1,0]:[v%2<1?-1:0,0],mouth:near?'joy':'smile',lid:!near&&v%2.6<.13&&!RM?1:0}),45,walk+4-36);
   /* bumper to bumper, every inch is earned */
   const inch=(o,n)=>{let s=RM?4:0;for(const q of M.s)s+=ease((clock-q.t-o)/.42);return Math.round(s*n)};
   const mv=o=>M.s.some(q=>clock-q.t-o>0&&clock-q.t-o<.42);
