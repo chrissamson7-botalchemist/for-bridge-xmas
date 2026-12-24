@@ -77,36 +77,38 @@ button:focus-visible{outline:3px solid #ffcf5c;outline-offset:2px}
 #msg{position:absolute;left:8px;right:8px;text-align:center;pointer-events:none}
 #msg p{text-wrap:balance;font-size:19px;line-height:1.28;margin-bottom:2px}
 #msg p.sig{color:#ffcf5c}
-#msg p.re{font-size:18px;color:#ffb7c5;margin-top:5px;margin-bottom:0;opacity:0;transition:opacity 1.2s linear}
-#msg p.re.on{opacity:.92}
 #msg p u{text-decoration:none;visibility:hidden}
 #msg p.f{opacity:0;transition:opacity 1s linear}
 #msg p.f.on{opacity:1}
 #msg{transition:opacity .3s linear}
 #msg.away{opacity:0}
-#msg p.re{position:relative;width:max-content;margin-left:auto;margin-right:auto;text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:5px}
-#msg p.re.on{pointer-events:auto;cursor:pointer}
-#msg.away p.re{pointer-events:none}
-#msg p.re:after{content:"";position:absolute;inset:-11px -16px}
-#msg p.re:focus{outline:none}#msg p.re:focus-visible{outline:2px solid #ffcf5c}
-#tix{position:absolute;left:50%;width:min(300px,88vw);z-index:4;transform:translate(-50%,130%);transition:transform .75s steps(11),opacity .1s linear .7s,visibility 0s .8s;opacity:0;visibility:hidden;filter:drop-shadow(0 0 0 #0a0e24) drop-shadow(0 0 16px rgba(255,207,92,.4))}
-#tix.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .75s steps(11)}
-#tix .in{background:#fff3dc;color:#141b3c;padding:13px 22px 9px;text-align:center;line-height:1.25;
+#s-finale,#tix,#tix button{touch-action:none}
+#tix{position:absolute;left:50%;width:min(312px,88vw);z-index:4;visibility:hidden;transform:translate(-50%,calc(100% + 70px));transition:transform .4s ease-in,visibility 0s .4s;cursor:grab;
+ filter:drop-shadow(0 0 1px #0a0e24) drop-shadow(0 0 14px rgba(255,207,92,.5))}
+#tix.peek{visibility:visible;transform:translate(-50%,calc(100% - 40px));transition:transform .55s cubic-bezier(.2,1.9,.4,1)}
+#tix.open{visibility:visible;transform:translate(-50%,-12px);transition:transform .5s cubic-bezier(.2,1.25,.4,1)}
+#up{position:absolute;left:50%;top:-37px;width:26px;height:32px;margin-left:-13px;transition:opacity .2s;animation:bob 1s ease-in-out infinite}
+#tix.open #up{opacity:0}
+@keyframes bob{0%,100%{transform:translateY(3px)}50%{transform:translateY(-4px)}}
+#tix.peek .in{animation:nudge 2.8s ease-in-out 1s infinite}
+@keyframes nudge{0%,62%,100%{transform:none}72%{transform:translateY(-10px)}82%{transform:none}89%{transform:translateY(-4px)}}
+#tab{display:block;width:100%;height:40px;font-size:18px;font-weight:700;color:#972840;white-space:nowrap;letter-spacing:-.6px}
+#tix .in{background:#fff3dc;color:#141b3c;padding:0 14px 9px;text-align:center;line-height:1.25;position:relative;
  -webkit-mask:radial-gradient(circle 9px at 0 calc(100% - 38px),#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% calc(100% - 38px),#0000 98%,#000) 100% 0/51% 100% no-repeat;
  mask:radial-gradient(circle 9px at 0 calc(100% - 38px),#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% calc(100% - 38px),#0000 98%,#000) 100% 0/51% 100% no-repeat}
-#tix b{display:block;font-size:22px;color:#972840;margin-bottom:3px}
-.opt{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;font-size:20px;text-align:left}
+#tix b{display:block;font-size:21px;border-top:3px dashed #b3976c;margin:0 -2px 2px;padding-top:8px}
+.opt{display:flex;align-items:center;gap:11px;width:100%;padding-left:16px;min-height:44px;font-size:20px;text-align:left}
 .opt i{flex:none;width:26px;height:26px;box-shadow:inset 0 0 0 3px #141b3c;display:grid;place-items:center}
 .opt[aria-pressed=true]{color:#972840}
 .opt[aria-pressed=true] i{box-shadow:inset 0 0 0 3px #972840}
 .opt[aria-pressed=true] i:after{content:"";width:18px;height:18px;background:#e63c4c;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 98%,50% 75%,20% 98%,30% 60%,0 38%,38% 36%);animation:stamp .22s steps(4)}
 @keyframes stamp{from{transform:scale(2.4);opacity:0}}
 #tix p{font-size:18px;margin-top:3px}
-#tix p.stub{border-top:3px dashed #b3976c;margin:7px -10px 0;padding-top:6px;color:#6a5638}
-#shut{position:absolute;right:0;top:0;width:44px;height:44px;font-size:20px;color:#6a5638}
+#tix p.stub{border-top:3px dashed #b3976c;margin:7px -2px 0;padding-top:6px;color:#6a5638}
+#shut{position:absolute;right:0;top:42px;width:44px;height:44px;font-size:20px;color:#6a5638}
 #again{position:absolute;right:8px;min-height:44px;padding:0 6px;font-size:18px;color:#c9d2f2;text-decoration:underline;text-underline-offset:4px;transition:opacity .8s}
 @media (prefers-reduced-motion:reduce){
- #tix{transition:opacity .3s linear;transform:translate(-50%,0)!important}
+ #tix,#tix.peek,#tix.open{transition:none}#up,#tix.peek .in{animation:none!important}
  #coin span,#hint span,#hint2 span,#cap.ok:after,#count.pop span{animation:none!important}
  #cap.ok:after{opacity:1}
 }
@@ -145,7 +147,10 @@ button:focus-visible{outline:3px solid #ffcf5c;outline-offset:2px}
  <section class="sc" id="s-finale">
   <div id="msg" class="sh"></div>
   <div id="hint2" class="sh soft hide"><span>light the parol</span></div>
-  <div id="tix" role="group" aria-label="ticket"><div class="in">
+  <div id="tix" role="group" aria-label="ticket">
+   <svg id="up" viewBox="0 0 13 16" shape-rendering="crispEdges" fill="#ffcf5c" aria-hidden="true"><path d="M6 0h1v1h1v1h1v1h1v1h1v1h1v1h1v3h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v-3h1v-1h1v-1h1v-1h1v-1h1v-1h1z"/><path d="M6 0h1v1h1v1h1v1h1v1h1v1h1v1h1v3h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v-3h1v-1h1v-1h1v-1h1v-1h1v-1h1z" transform="translate(0 7)" opacity=".6"/></svg>
+   <div class="in">
+   <button id="tab" aria-label="lmk if you want a rematch. open the ticket">lmk if you want a rematch</button>
    <b>good for one</b>
    <button class="opt" aria-pressed="false"><i></i>rematch</button>
    <button class="opt" aria-pressed="false"><i></i>different game</button>
@@ -169,7 +174,7 @@ const ease=k=>{k=clamp(k);return k*k*(3-2*k)};
 const seg=(t,a,b)=>clamp((t-a)/(b-a));
 const hash=(x,y=0,z=0)=>{let h=(x*374761393+y*668265263+z*1274126177)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
 const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- glyph screen: every cell holds one character, one color, one dim backing ---------- */
 const GLYPHS=' .:*+o#@', STAGE=72;
@@ -750,15 +755,16 @@ function setCount(pop){
 }
 
 /* ---------- the world: tree, dogs, people. shared by hub and finale ---------- */
-const F_=()=>LAY.hubFeet;
+/* how much of the ticket peeks out at the bottom, in px */
+const STUB=40;
 function planWorld(){
   const vis=Math.floor(H/CELL),sab=pxr(SAB),sat=pxr(SAT);
   const feet=vis-sab-pxr(50)-1;
   const h=Math.round(clamp((feet-43-20-sat)/.8,44,80));
   LAY.treeH=h;LAY.hubFeet=feet;LAY.hubTop=Math.max(18+sat,Math.round(feet-36-(.795*h+7)));
   TREE=makeTree(h);
-  const m=$('msg');m.style.bottom=(SAB+10)+'px';
-  LAY.finFeet=Math.min(feet,Math.floor((H-m.offsetHeight-SAB-10)/CELL)-5);
+  const m=$('msg'),foot=SAB+STUB+40;m.style.bottom=foot+'px';
+  LAY.finFeet=Math.min(feet,Math.floor((H-m.offsetHeight-foot)/CELL)-5);
   LAY.finTop=Math.max(17+sat,LAY.hubTop-(feet-LAY.finFeet));
 }
 /* never closer than one ornament apart, even on the smallest phone */
@@ -771,7 +777,7 @@ const PW={joey:32,apollo:32,bitsy:28},HEADX={joey:18,apollo:20,bitsy:16},CHUTE={
 const LINE={bitsy:'more pets!',joey:"let's go!",apollo:'he flossed for this'};
 const DHIT={apollo:[0,-28,27,26],bitsy:[27,-24,18,25],joey:[45,-30,27,27]};
 const petY=n=>LAY.feet+PETS[n].d-PETS[n].w+1,loose=()=>Object.values(PET).some(s=>s.m!=='home');
-const canPet=()=>!pending&&(S.scene==='tree'&&S.open||S.scene==='finale'&&(RM||now()>7.6));
+const canPet=()=>!pending&&(S.scene==='tree'&&S.open||S.scene==='finale'&&FIN.go&&(RM||now()>7.6));
 function pet(name,t,feet,walk){
   const p=PETS[name],s=PET[name],i=dogIdle(name,t);if(s.m!=='home')return;
   if(walk<1){
@@ -925,12 +931,11 @@ SC.tree={
 
 /* ---------- finale ---------- */
 const MSG=['merry christmas bridge',"glad you're my player 2","december's been better with you in it",'thanks for all the kwentos, eye rolls, and fun times','chris'];
-const RE='lmk if you want a rematch';
 /* where a line may wrap, so phrases stay whole */
 const CUT=[0,0,22,27,0];
-(()=>{const m=$('msg');MSG.concat(RE).forEach((l,i)=>{const p=document.createElement('p');p.setAttribute('aria-label',l);
-  if(i===4)p.className='sig';if(i===5)p.className='re';
-  if(i<5){const c=CUT[i];(c?[[0,c],[c+1,l.length]]:[[0,l.length]]).forEach(([a,b],n)=>{if(n)p.append(' ');const s=document.createElement('span');s.className='ph';s.dataset.a=a;s.dataset.b=b;s.append(document.createElement('span'),document.createElement('u'));s.lastChild.textContent=l.slice(a,b);p.append(s)})}else p.textContent=l;m.append(p)})})();
+(()=>{const m=$('msg');MSG.forEach((l,i)=>{const p=document.createElement('p');p.setAttribute('aria-label',l);
+  if(i===4)p.className='sig';
+  const c=CUT[i];(c?[[0,c],[c+1,l.length]]:[[0,l.length]]).forEach(([a,b],n)=>{if(n)p.append(' ');const s=document.createElement('span');s.className='ph';s.dataset.a=a;s.dataset.b=b;s.append(document.createElement('span'),document.createElement('u'));s.lastChild.textContent=l.slice(a,b);p.append(s)});m.append(p)})})();
 function typeTo(i,n){const p=$('msg').children[i];if(+p.dataset.n===n)return;p.dataset.n=n;for(const s of p.querySelectorAll('.ph')){const a=+s.dataset.a,b=+s.dataset.b,m=clamp(n,a,b);s.firstChild.textContent=MSG[i].slice(a,m);s.lastChild.textContent=MSG[i].slice(m,b)}}
 /* when each line starts and how long each letter takes */
 const CH=.056,LINES=(()=>{let t=8.1;return MSG.map((l,i)=>{const s=t;t+=l.length*CH+(i===2?1.25:.5);return[s,s+l.length*CH]})})();
@@ -940,7 +945,7 @@ function startFinale(){
   S.finale=true;S.best=false;S.eye=0;enter('finale');
 }
 /* the parol comes down to her. she runs a finger over the star and each point lights.
-   if she just watches, the points light themselves one by one */
+   nothing lights until she does it */
 let FIN={at:[],n:0,held:false,go:false,goAt:0,last:0,user:false};
 const HOLD=1.9,PZ=2.6,parolY=()=>Math.round(Math.floor(H/CELL)*.4);
 function lightPoint(i,user){
@@ -948,43 +953,44 @@ function lightPoint(i,user){
   sparks.push([36+Math.sin(i*1.2566)*9*PZ,parolY()-Math.cos(i*1.2566)*9*PZ,clock]);
   if(FIN.n===5)FIN.goAt=clock+.55;
 }
-function trace(x0,y0,x1,y1){
-  if(S.scene!=='finale'||!FIN.held||FIN.goAt)return;
+function trace(x0,y0,x1,y1,down){
+  if(S.scene!=='finale'||!FIN.held||FIN.goAt)return;const n0=FIN.n;
   for(let s=0;s<=8;s++){const x=lerp(x0,x1,s/8)-36,y=lerp(y0,y1,s/8)-parolY();
     for(let i=0;i<5;i++){const a=i*1.2566,c=Math.sin(a),d=-Math.cos(a),along=x*c+y*d,off=Math.abs(x*d-y*c);if(along>3.4*PZ&&along<12.5*PZ&&off<3*PZ*(1.35-along/(14*PZ)))lightPoint(i,true)}}
+  /* a plain tap anywhere on the star lights the nearest point */
+  if(down&&FIN.n===n0&&Math.hypot(x1-36,y1-parolY())<13*PZ){let b=-1,m=1e9;for(let i=0;i<5;i++){if(FIN.at[i]!==undefined)continue;const d=Math.hypot(x1-36-Math.sin(i*1.2566)*7*PZ,y1-parolY()+Math.cos(i*1.2566)*7*PZ);if(d<m){m=d;b=i}}if(b>=0)lightPoint(b,true)}
 }
 function starPath(q){const v=(q%1+1)%1*10,i=Math.floor(v),p=n=>{const a=n*.6283,r=(n%2?4.4:10)*PZ;return[36+Math.sin(a)*r,parolY()-Math.cos(a)*r]},a=p(i),b=p(i+1);return[lerp(a[0],b[0],v-i),lerp(a[1],b[1],v-i)]}
 SC.finale={
   enter(){
-    FIN={at:[],n:0,held:false,go:RM,goAt:0,last:0,user:false};$('hint2').classList.add('hide');shutTicket();
+    FIN={at:[],n:0,held:false,go:false,goAt:0,last:0,user:false};$('hint2').classList.add('hide');shutTicket();
     S.k0=RM?1:0;$('hint').classList.add('hide');$('again').classList.add('hide');
-    const ps=[...$('msg').children];ps.forEach((p,i)=>{if(i<5){typeTo(i,RM?MSG[i].length:0);p.classList.toggle('f',RM);p.classList.remove('on')}else p.classList.remove('on')});
+    [...$('msg').children].forEach((p,i)=>{typeTo(i,RM?MSG[i].length:0);p.classList.toggle('f',RM);p.classList.remove('on')});
     soften(.55);
-    if(RM){ps.slice(0,5).forEach((p,i)=>at(1+i*1.1+(i>2?.8:0),()=>p.classList.add('on')))}
-    if(RM)this.tail(7.4);
   },
   /* everything after the star is lit. s is how long until the last letter */
   tail(end){
-    const ps=$('msg').children;
     at(end,()=>{S.best=true;setCount(true);blip('roll')});
-    at(end+3,()=>ps[5].classList.add('on'));at(end+4.4,()=>$('again').classList.remove('hide'));
+    at(end+(RM?1.5:2.2),popTicket);at(end+4.4,()=>$('again').classList.remove('hide'));
   },
   plan(){
     planWorld();const f=LAY.finFeet;
     $('bridge2').style.cssText=`left:${UX(34)}px;top:${(f-44)*CELL}px;width:${16*CELL}px;height:${19*CELL}px`;
-    $('again').style.top=SAT+58+'px';$('hint2').style.bottom=SAB+34+'px';$('tix').style.bottom=SAB+12+'px';
+    $('again').style.top=SAT+58+'px';$('hint2').style.bottom=SAB+34+'px';$('tix').style.bottom=SAB+'px';
   },
   draw(t){
-    if(RM)t=99;
-    else if(!FIN.go&&(FIN.held||t>=HOLD)){
+    if(!FIN.go&&(RM||FIN.held||t>=HOLD)){
       if(!FIN.held){FIN.held=true;FIN.last=clock;$('hint2').classList.remove('hide')}
-      if(!FIN.goAt&&!PTR.on&&clock-FIN.last>(FIN.user?1.8:FIN.n?.42:3.4)){let i=0;while(FIN.at[i]!==undefined)i++;lightPoint(i,false)}
       T0=clock-HOLD;t=HOLD;
-      if(FIN.goAt&&clock>=FIN.goAt){FIN.go=true;$('hint2').classList.add('hide');this.tail(MSGEND+.35-HOLD);at(1.8,()=>soften(.9))}
-    }
+      if(FIN.goAt&&clock>=FIN.goAt){
+        FIN.go=true;$('hint2').classList.add('hide');
+        if(RM){T0=clock;fadeV=0;[...$('msg').children].forEach((p,i)=>at(1+i*1.1+(i>2?.8:0),()=>p.classList.add('on')));this.tail(7.4)}
+        else{this.tail(MSGEND+.35-HOLD);at(1.8,()=>soften(.9))}
+      }
+    }else if(RM)t=99;
     const k=ease(seg(t,.3,2.3)),dim=t<1?1-.72*ease(t/1):.28,sweepT=seg(t,3.7,5.5),done=t>5.5;
-    const lit={};for(let i=0;i<5;i++)lit[i]=RM?1:FIN.at[i]===undefined?0:ease((clock-FIN.at[i])/.3);lit[7]=lit[2];lit[8]=lit[3];lit[5]=lit[6]=ease(seg(t,3.5,3.9));
-    const p=RM?0:t<=HOLD?ease(seg(t,.9,1.8)):1-ease(seg(t,2.1,3.4));
+    const lit={};for(let i=0;i<5;i++)lit[i]=RM&&FIN.go?1:FIN.at[i]===undefined?0:ease((clock-FIN.at[i])/.3);lit[7]=lit[2];lit[8]=lit[3];lit[5]=lit[6]=ease(seg(t,3.5,3.9));
+    const p=RM&&FIN.go?0:t<=HOLD?ease(seg(t,.9,1.8)):1-ease(seg(t,2.1,3.4));
     drawWorld(clock,{k,noParol:p>0,bright:done?1.12:dim*1.1,on:t<1?.92:.92,sweep:done?1e3:t<1?undefined:sweepT*(TREE.h+8)-2,odim:done?1:t<3.7?lerp(1,.35,clamp(t)):lerp(.35,1,sweepT),parol:lit,glow:t>3.7?sweepT*1.5:0,
       people(feet){
         const w=ease(seg(t,5,7.4)),sat=t>=7.5,y=feet-6-36,cx=lerp(-30,14,w),bx=lerp(76,30,w);
@@ -999,8 +1005,9 @@ SC.finale={
     if(p>0){
       const top=Math.round(lerp(LAY.hubTop,LAY.finTop,k));shadeAll(1-.55*p);
       drawParol(36,lerp(top-7,parolY(),p),clock,lit,{z:lerp(1,PZ,p)});
-      /* a small comet shows the way until she touches it */
-      if(FIN.held&&!FIN.goAt&&!FIN.user)for(let i=0;i<16;i++){const q=starPath(clock*.36-i*.0085);ink(q[0],q[1],i<2?7:i<8?6:4,i<2?RGB.w:RGB.g,1-i/16);if(!i)light(q[0],q[1],7,RGB.g,.3)}
+      /* a small comet shows the way, and comes back whenever she pauses */
+      if(RM&&!FIN.goAt)for(let i=0;i<60;i++){const q=starPath(i/60);ink(q[0],q[1],6,RGB.g,.9)}
+      else if(FIN.held&&!FIN.goAt&&(!FIN.user||clock-FIN.last>1.6))for(let i=0;i<16;i++){const q=starPath(clock*.36-i*.0085);ink(q[0],q[1],i<2?7:i<8?6:4,i<2?RGB.w:RGB.g,1-i/16);if(!i)light(q[0],q[1],7,RGB.g,.3)}
     }
     /* a glint on the clothes she chose */
     if(!RM&&LOOK.on&&t>7.5&&t<8.7)for(let i=0;i<5;i++){const u=seg(t,7.5+i*.14,7.95+i*.14);if(u>0&&u<1){const x=[22,33,27,20,31][i],y=LAY.finFeet-[24,22,17,15,12][i],a=Math.sin(u*3.14);ink(x,y,7,RGB.w,a);for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]])ink(x+dx,y+dy,4,RGB.g,a)}}
@@ -1034,19 +1041,21 @@ function rollCam(t,base,x=20){
 }
 
 /* ---------- six memories. b is the last row above the caption box ---------- */
-/* n taps play the scene. if she just watches, it plays itself after a moment.
-   wait: where the clock holds, from: where it picks up again, gap: pace when it plays itself */
+/* nothing plays by itself. n moves from her play the scene.
+   wait: where the clock holds until she moves, from: where it picks up again */
 const MEM={
- car:{cap:'picked you up twice. traffic lost both times',capAt:3.8,end:4.8,n:4,wait:.3,from:3.15,first:1.1,gap:.8,rest:.5},
- pin:{cap:'game 1: chris. game 2: tie. game 3: tbd',capAt:3.3,end:5,roll:3.5,box:2.75,n:1,wait:.45,from:.45,first:3.2,rest:0},
- cab:{cap:'228 points apart. too close to call',capAt:3.1,end:5,roll:3.3,box:2.6,n:10,wait:.3,from:2.5,first:1.3,gap:.3,rest:.4},
- roll:{cap:'best reaction of the night',capAt:3.1,end:4.6,n:1,wait:1.1,from:1.45,first:3.2,rest:0},
- bag:{cap:'thanks for helping me shop. clearly you have good taste',capAt:3.3,end:4.9,roll:3.6,box:2.95,n:1,wait:.3,from:.5,first:3.8,rest:0},
- bowl:{cap:'japan set the bar. we\'ll keep looking',capAt:2.3,end:4.4,n:1,wait:1,from:1,first:3.2,rest:0}
+ car:{cap:'picked you up twice. traffic lost both times',capAt:3.8,end:4.8,n:4,wait:.3,from:3.15,rest:.5},
+ pin:{cap:'game 1: chris. game 2: tie. game 3: tbd',capAt:3.3,end:5,roll:3.5,box:2.75,n:1,wait:.45,from:.45,rest:0},
+ cab:{cap:'228 points apart. too close to call',capAt:3.1,end:5,roll:3.3,box:2.6,n:10,wait:.3,from:2.5,rest:.4},
+ roll:{cap:'best reaction of the night',capAt:3.1,end:4.6,n:1,wait:1.1,from:1.45,rest:0},
+ bag:{cap:'thanks for helping me shop. clearly you have good taste',capAt:3.3,end:4.9,roll:3.6,box:2.95,n:1,wait:.3,from:.5,rest:0},
+ bowl:{cap:'japan set the bar. we\'ll keep looking',capAt:2.3,end:4.4,n:1,wait:1,from:1,rest:0}
 };
 const rnd=(i,j)=>hash(i,j,77);
 /* s holds one entry per beat of the scene, v is a clock that never holds */
 let M={s:[],boom:[]};
+/* the hint comes back whenever she pauses */
+const idle=()=>!M.user||clock-M.last>1.6;
 const waiting=()=>!RM&&!!M.held&&!M.go&&!M.goAt&&S.scene==='memory';
 function beat(x,y,user){
   const m=MEM[S.mem];if(!waiting()||M.s.length>=m.n)return;
@@ -1061,8 +1070,11 @@ const bugX=n=>15+(n%5)*9+Math.round(Math.sin(M.v*2.4+(n/5|0))*1.6),bugY=n=>M.sy+
    a plain tap still works everywhere, so nobody gets stuck */
 function press(x,y){
   const k=S.mem;
+  if(RM&&!M.go){if(k==='bag'){const i=Math.floor((x-1)/14);if(i<0||i>4||y<LAY.rail-6||y>LAY.rail+22)return;M.pick=i}M.user=M.go=true;T0=clock;fadeV=0;blip('soft');return}
   if(waiting()){
-    if(k==='car'||k==='cab')beat(x,y,true);
+    if(k==='car')beat(x,y,true);
+    /* she shoots, he shoots right after */
+    else if(k==='cab'){beat(x,y,true);M.echo.push(clock+.14)}
     else if(k==='bag'){const i=Math.floor((x-1)/14);if(i>=0&&i<5&&y>LAY.rail-6&&y<LAY.rail+22){M.pick=i;beat(x,y,true)}else M.miss=clock}
     else{M.g={x0:x,y0:y,x,y,t:clock};M.user=true;M.last=clock;M.tick=-1}
   }else if(k==='roll'&&M.go&&!RM&&M.boom.length<9){M.boom.push(clock);blip('zap')}
@@ -1080,7 +1092,7 @@ function letGo(){
 }
 /* chevrons climbing: slide a finger up */
 function cueUp(x,y0,y1){
-  if(!waiting()||M.user||M.v<.7)return;x=Math.round(x);
+  if(!waiting()||M.g||!idle()||M.v<.7)return;x=Math.round(x);
   const n=Math.floor((y0-y1)/6);for(let k=0;k<n;k++){const a=clamp(Math.sin((clock*1.15-k/n)*6.283)*.8+.45,.12,1),y=y0-k*6;
     for(let i=-4;i<=4;i++){for(let d=0;d<2;d++)put(x+i,y+Math.abs(i)+d,7,...RGB.w.map((v,n)=>lerp(RGB.y[n]*.7,v,a)),.7);ink(x+i,y+Math.abs(i)+2,7,RGB.M,.75)}}
 }
@@ -1090,7 +1102,7 @@ function cueHold(x,y,r,k){
 }
 /* a quiet pulsing ring says tap here, no words needed */
 function cue(x,y,r){
-  if(!waiting()||M.user||M.v<.7)return;
+  if(!waiting()||!idle()||M.v<.7)return;
   for(let w=0;w<2;w++){const q=((clock*.8+w*.5)%1),R=r+q*4.5,n=Math.round(R*3.2);for(let i=0;i<n;i++){const a=i/n*6.283;ink(x+Math.cos(a)*R,y+Math.sin(a)*R,q<.6?6:5,RGB.g,Math.min(1,(1-q)*1.5))}}
   light(x,y,r+7,RGB.g,.2+.12*Math.sin(clock*5));
 }
@@ -1229,7 +1241,7 @@ const DRAW={
     for(const[x,h]of[[4,17],[9,14],[15,16],[21,13],[27,16],[32,17]])g.L(x,9,x-1,h,'P',2.4);g.E(18.5,3,8.4,2.2,'R');g.E(18.5,3,6.6,1.4,'r');for(let i=0;i<14;i++)g.set(5+hash(i,63)*27,6+hash(i,64)*7,i%2?'l':'g');return g}),cx-18+sh,ry-3);
   const hk=M.g?clamp((clock-M.g.t)/1.2):0,pw=M.pw||1;if(M.g){const n=Math.floor((clock-M.g.t)/.13);if(n!==M.tick&&n<10){M.tick=n;blip('tick',n)}if(clock-M.g.t>1.4)letGo()}
   const heat=go?1:Math.max(seg(v,.6,er)*.7,.5+hk*.9);light(cx,ry-6,18+go*14,RGB.o,.2+heat*.5);
-  if(!go){for(let i=0;i<6;i++){const k=((v*.9+i/6)%1);ink(cx-4+i*1.6+Math.sin(v*3+i),ry-3-k*12,k<.5?5:1,RGB.W,(1-k)*seg(v,.3,1))}if(waiting()&&(M.g||!M.user&&v>.7))cueHold(cx,ry+3,17,M.g?hk:ease((clock*.6)%1/.8))}
+  if(!go){for(let i=0;i<6;i++){const k=((v*.9+i/6)%1);ink(cx-4+i*1.6+Math.sin(v*3+i),ry-3-k*12,k<.5?5:1,RGB.W,(1-k)*seg(v,.3,1))}if(waiting()&&(M.g||idle()&&v>.7))cueHold(cx,ry+3,17,M.g?hk:ease((clock*.6)%1/.8))}
   else{
     /* lava sauce down the sides, a fountain up top, gold and pink sparkles everywhere */
     const u=RM?1.3:t-er;for(let i=0;i<6;i++){const x=cx-13+i*5.2,len=clamp(u*1.4-i%3*.2)*(13+i%2*5);for(let j=0;j<len;j++){const w=j>len-3?1:0;for(let d=-w;d<=1+w;d++)put(Math.round(x+d+(x-cx)*.012*j),Math.round(ry+2+j),7,255,i%2?96:140,i%2?72:44,.75)}}
@@ -1325,8 +1337,8 @@ const DRAW={
 
 SC.memory={
   enter(){
-    M={s:[],boom:[],go:RM,goAt:0,t0:clock,last:clock,v:0,user:false};
-    S.shown=false;S.counted=false;$('cap').classList.toggle('hide',!RM);$('cap').classList.remove('ok');$('cap').firstElementChild.style.opacity=0;
+    M={s:[],boom:[],echo:[],go:false,goAt:0,t0:clock,last:clock,v:0,user:false};
+    S.shown=false;S.counted=false;$('cap').classList.add('hide');$('cap').classList.remove('ok');$('cap').firstElementChild.style.opacity=0;
     $('board').classList.toggle('gone',S.mem!=='pin');for(const i of['sc1','sc2'])$(i).classList.toggle('gone',S.mem!=='cab');
   },
   plan(){
@@ -1340,10 +1352,13 @@ SC.memory={
     $('sc2').style.cssText=`left:${UX(37)}px;width:${23*CELL}px;top:${(y0+9)*CELL}px;line-height:${LAY.scoreH*CELL}px;color:#fff3dc;text-shadow:0 0 10px #ffcf5c`;
   },
   draw(t){
-    const m=MEM[S.mem];M.v=RM?99:clock-M.t0;
+    const m=MEM[S.mem];
+    /* reduced motion: one still picture until she taps */
+    if(RM&&!M.go){const c=clock,l=M.last;RM=false;clock=1000;M.last=0;M.held=true;M.v=1.15;DRAW[S.mem](m.wait,LAY.base,LAY.mTop);RM=true;clock=c;M.last=l;return}
+    M.v=RM?99:clock-M.t0;
     if(!RM&&!M.go){
       if(M.goAt&&clock>=M.goAt){M.go=true;T0=clock-(M.from||m.from)}
-      else if(t>=m.wait){if(!M.held){M.held=true;M.last=clock}T0=clock-m.wait;if(!M.goAt&&!M.g&&clock-M.last>(M.user?1.5:M.s.length?m.gap:m.first))beat(36,60,false)}
+      else if(t>=m.wait){if(!M.held){M.held=true;M.last=clock}T0=clock-m.wait;while(M.echo.length&&M.echo[0]<=clock){M.echo.shift();beat(36,60,false)}}
       t=now();
     }
     if(t>=(RM?0:m.box||m.capAt-.25))$('cap').classList.remove('hide');
@@ -1458,14 +1473,14 @@ function layout(){
 
 /* ---------- touch: a small sparkle under every tap ---------- */
 const sparks=[],cellAt=e=>[(e.clientX-LEFT)/CELL-OX,e.clientY/CELL];
-const track=e=>{const x=PTR.x,y=PTR.y;[PTR.x,PTR.y]=cellAt(e);if(PTR.on)trace(e.type==='pointerdown'?PTR.x:x,e.type==='pointerdown'?PTR.y:y,PTR.x,PTR.y)};
+const track=e=>{const x=PTR.x,y=PTR.y;[PTR.x,PTR.y]=cellAt(e);const d=e.type==='pointerdown';if(PTR.on)trace(d?PTR.x:x,d?PTR.y:y,PTR.x,PTR.y,d)};
 addEventListener('pointerdown',e=>{PTR.on=true;track(e);if(!RM){if(sparks.length>8)sparks.shift();sparks.push([PTR.x,PTR.y,clock])}},true);
 addEventListener('pointermove',track,true);for(const k of['pointerup','pointercancel','blur'])addEventListener(k,()=>{PTR.on=false},true);
 function drawSparks(){for(const q of sparks){const a=(clock-q[2])/.45;if(a>=1)continue;for(let i=0;i<8;i++){const g=i*.785,r=1.5+a*5;ink(q[0]+Math.cos(g)*r,q[1]+Math.sin(g)*r,i%2?4:3,i%2?RGB.g:RGB.c,1-a)}light(q[0],q[1],7,RGB.g,.35*(1-a))}}
 
 /* ---------- moving between scenes ---------- */
 function enter(n){
-  queue=[];homePets();S.scene=n;T0=clock;$('say').classList.add('hide');
+  queue=[];homePets();if(n!=='finale')shutTicket();S.scene=n;T0=clock;$('say').classList.add('hide');
   document.querySelectorAll('.sc').forEach(e=>e.classList.toggle('on',e.id==='s-'+n));
   $('count').classList.toggle('hide',n==='start'||n==='select');
   SC[n].plan&&SC[n].plan();SC[n].enter&&SC[n].enter();
@@ -1483,19 +1498,29 @@ $('back').addEventListener('pointerdown',e=>{if(S.scene!=='memory'||pending||M.g
 $('back').addEventListener('pointermove',e=>{if(M.g&&e.pointerId===M.pid)slide(...cellAt(e))});
 for(const k of['pointerup','pointercancel'])$('back').addEventListener(k,e=>{if(M.g&&e.pointerId===M.pid)letGo()});
 $('back').addEventListener('click',e=>{
-  if(S.scene!=='memory'||pending)return;if(e.detail===0&&waiting()){beat(36,60,true);return}
+  if(S.scene!=='memory'||pending)return;if(e.detail===0&&!M.go&&(RM||waiting())){if(S.mem==='bag')M.pick=2;if(RM)press(36,LAY.rail+5);else beat(36,60,true);return}
   if(!S.shown||now()<(RM?1:MEM[S.mem].capAt+.9))return;
   countMem();if(go('tree'))blip('back')});
 $('again').addEventListener('click',()=>{if(S.scene!=='finale'||$('again').classList.contains('hide'))return;if(go('start')){S.seen.clear();S.rolls=0;S.best=false;S.first=true;S.finale=false;S.petted=false;S.eye=0;S.look=null;LOOK.fit=null;LOOK.on=false;pickTicket(-1);soften(1);$('coin').firstElementChild.classList.remove('gone');ORN.forEach(k=>$('orn-'+k).setAttribute('aria-label',ORNLABEL[k]))}});
 
-/* the rematch line prints a ticket. she punches her choice */
-function shutTicket(){$('tix').classList.remove('on');$('msg').classList.remove('away')}
+/* the ticket: it pops up from the bottom edge and peeks. swipe up, or tap it, to pull it out.
+   swipe down or x puts it back */
+const TIX={at:'',d:null,slid:false},tixEl=$('tix'),peekY=()=>tixEl.offsetHeight-STUB,OPENY=-12;
+function setTix(k){TIX.at=k;TIX.d=null;tixEl.className=k;tixEl.style.transition=tixEl.style.transform='';$('msg').classList.toggle('away',k==='open')}
+function popTicket(){if(S.scene==='finale'&&!TIX.at){setTix('peek');blip('print')}}
+function openTicket(){if(TIX.at==='peek'){setTix('open');blip('print')}}
+function shutTicket(){setTix('')}
 function pickTicket(i){document.querySelectorAll('.opt').forEach((b,n)=>b.setAttribute('aria-pressed',n===i))}
-const reLine=$('msg').lastChild;reLine.setAttribute('role','button');reLine.tabIndex=0;
-const openTicket=()=>{if(S.scene!=='finale'||!reLine.classList.contains('on')||$('tix').classList.contains('on'))return;$('tix').classList.add('on');$('msg').classList.add('away');blip('print')};
-reLine.addEventListener('click',openTicket);reLine.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')openTicket()});
-document.querySelectorAll('.opt').forEach((b,i)=>b.addEventListener('click',()=>{pickTicket(i);blip('punch')}));
-$('shut').addEventListener('click',()=>{shutTicket();blip('back')});
+$('s-finale').addEventListener('pointerdown',e=>{TIX.slid=false;if(TIX.at&&!TIX.d&&!e.target.closest('#again'))TIX.d={id:e.pointerId,x:e.clientX,y:e.clientY,on:!!e.target.closest('#tix'),base:TIX.at==='open'?OPENY:peekY()}});
+addEventListener('pointermove',e=>{const d=TIX.d;if(!d||d.id!==e.pointerId)return;const m=e.clientY-d.y;
+  if(!d.go){if(Math.abs(m)<9||Math.abs(e.clientX-d.x)>Math.abs(m)*1.4)return;d.go=TIX.slid=true;tixEl.style.transition='none'}
+  tixEl.style.transform=`translate(-50%,${clamp(d.base+m,OPENY-8,peekY()+10)}px)`});
+for(const k of['pointerup','pointercancel'])addEventListener(k,e=>{const d=TIX.d;if(!d||d.id!==e.pointerId)return;const m=e.clientY-d.y,was=TIX.at;TIX.d=null;setTimeout(()=>TIX.slid=false,60);
+  if(!d.go){if(k==='pointerup'&&was==='peek'&&d.on)openTicket();return}
+  if(was==='peek'&&m<-26&&k==='pointerup')openTicket();else if(was==='open'&&m>45){setTix('peek');blip('back')}else setTix(was)});
+$('tab').addEventListener('click',e=>{if(e.detail===0)openTicket()});
+document.querySelectorAll('.opt').forEach((b,i)=>b.addEventListener('click',()=>{if(TIX.at!=='open'||TIX.slid)return;pickTicket(i);blip('punch')}));
+$('shut').addEventListener('click',()=>{if(TIX.at==='open'){setTix('peek');blip('back')}});
 
 /* dogs: a tap gets a word, a drag gets a ride */
 let sayId=0;
@@ -1516,7 +1541,7 @@ for(const n in PETS){
   b.addEventListener('pointerup',drop);b.addEventListener('pointercancel',drop);b.addEventListener('lostpointercapture',drop);
   b.addEventListener('click',()=>{if(s.dragged){s.dragged=false;return}if(canPet()&&s.m==='home')speak(n)});
 }
-$('bridge2').addEventListener('click',()=>{if(S.scene!=='finale'||!RM&&now()<8||S.eye&&clock-S.eye<1.9)return;S.eye=clock;S.rolls++;setCount(true);blip('roll')});
+$('bridge2').addEventListener('click',()=>{if(S.scene!=='finale'||!FIN.go||!RM&&now()<8||S.eye&&clock-S.eye<1.9)return;S.eye=clock;S.rolls++;setCount(true);blip('roll')});
 
 /* ---------- loop, capped at 30 frames ---------- */
 let lastF=0;
